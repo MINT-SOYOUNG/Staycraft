@@ -133,6 +133,13 @@
   var pkgCta = document.getElementById('packageCta');
   var pkgSelect = document.getElementById('pkg');
 
+  function roParticle(word) {
+    var code = word.charCodeAt(word.length - 1);
+    if (code < 0xAC00 || code > 0xD7A3) return '로';
+    var jong = (code - 0xAC00) % 28;
+    return (jong === 0 || jong === 8) ? '로' : '으로';
+  }
+
   document.querySelectorAll('.pkg-card').forEach(function (card) {
     card.addEventListener('click', function () {
       var key = card.getAttribute('data-pkg');
@@ -142,14 +149,14 @@
         c.classList.toggle('is-on', on);
         c.setAttribute('aria-selected', String(on));
         var pick = c.querySelector('.pkg-pick');
-        if (pick) pick.textContent = on ? '선택됨' : '선택';
+        if (pick) pick.textContent = on ? '선택됨' : '';
       });
 
       document.querySelectorAll('.compare [data-col]').forEach(function (cell) {
         cell.classList.toggle('is-active', cell.getAttribute('data-col') === key);
       });
 
-      if (pkgCta) pkgCta.textContent = PKG[key] + '로 상담 신청';
+      if (pkgCta) pkgCta.textContent = PKG[key] + roParticle(PKG[key]) + ' 상담 신청';
       if (pkgSelect && PKG[key]) pkgSelect.value = PKG[key];
     });
   });
