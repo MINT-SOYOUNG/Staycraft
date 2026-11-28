@@ -946,17 +946,20 @@ input[type="range"]::-moz-range-track { height: 3px; background: rgba(30, 30, 30
 
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
-  .hero-visual { max-width: 520px; }
   .reveal-body, .solution-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
   .calc-grid { grid-template-columns: 1fr; gap: 40px; }
   .work-grid { grid-template-columns: repeat(2, 1fr); }
   .work-card:nth-child(5) { grid-column: 1 / -1; min-height: 0; }
   .status-grid { grid-template-columns: repeat(2, 1fr); }
-  .team-grid { grid-template-columns: 1fr 1fr; }
   .footer-top { grid-template-columns: 1fr; }
   .footer .btn-solid-light { grid-row: auto; justify-self: start; }
   .footer-head, .footer-cols { grid-column: 1; }
+}
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero-visual { max-width: 560px; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 860px) {
