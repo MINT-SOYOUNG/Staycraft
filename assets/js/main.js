@@ -147,7 +147,7 @@
       document.querySelectorAll('.pkg-card').forEach(function (c) {
         var on = c === card;
         c.classList.toggle('is-on', on);
-        c.setAttribute('aria-selected', String(on));
+        c.setAttribute('aria-pressed', String(on));
         var pick = c.querySelector('.pkg-pick');
         if (pick) pick.textContent = on ? '선택됨' : '';
       });
