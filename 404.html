@@ -7,22 +7,48 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/staycraft/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/staycraft/assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400&display=swap">
 <style>
-  .nf { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 80px 24px; background: #2E4A3F; color: #FBFAF7; }
-  .nf img { width: 46px; height: 46px; margin: 0 auto 28px; border-radius: 4px; }
-  .nf p { font-size: 14px; color: rgba(251,250,247,0.7); margin-top: 12px; }
-  .nf .btn { margin-top: 34px; }
+  :root { --bg: #FBFAF7; --primary: #2E4A3F; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: linear-gradient(160deg, #2E4A3F 0%, #263D34 100%);
+    color: var(--bg);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    display: grid; place-items: center; text-align: center; padding: 40px 24px;
+  }
+  .box { max-width: 520px; }
+  .mark {
+    width: 46px; height: 46px; margin: 0 auto 30px;
+    border: 1px solid rgba(251,250,247,.6); border-radius: 3px;
+    display: grid; place-items: center;
+    font-family: "Noto Serif KR", serif; font-size: 22px; line-height: 1;
+    padding-bottom: 2px;
+  }
+  h1 {
+    font-family: "Noto Serif KR", serif; font-weight: 400;
+    font-size: clamp(24px, 4vw, 34px); letter-spacing: -0.02em; margin: 0 0 14px;
+  }
+  p { font-size: 14px; color: rgba(251,250,247,.72); margin: 0 0 34px; line-height: 1.8; }
+  a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 50px; padding: 0 30px; border-radius: 999px;
+    background: var(--bg); color: var(--primary);
+    font-size: 15px; text-decoration: none;
+  }
+  a:hover { background: #fff; }
+  .mail { display: block; margin-top: 26px; font-size: 12.5px; color: rgba(251,250,247,.55); }
+  .mail a2 { color: rgba(251,250,247,.8); }
 </style>
 </head>
 <body>
-<main class="nf">
-  <div>
-    <img src="/staycraft/assets/img/logo-symbol.svg" alt="STAYCRAFT">
-    <h1 class="display">페이지를 찾을 수 없습니다</h1>
-    <p>주소가 바뀌었거나 페이지가 없습니다.</p>
-    <a class="btn btn-solid-light" href="/staycraft/">STAYCRAFT 홈으로</a>
-  </div>
+<main class="box">
+  <div class="mark" aria-hidden="true">S</div>
+  <h1>페이지를 찾을 수 없습니다</h1>
+  <p>주소가 바뀌었거나 페이지가 없습니다.<br>숙소 브랜드 상담은 아래로 이어서 하실 수 있습니다.</p>
+  <a href="/staycraft/">STAYCRAFT 홈으로</a>
+  <span class="mail">yangstaycraft@gmail.com · 010-2593-1131</span>
 </main>
 </body>
 </html>
