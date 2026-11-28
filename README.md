@@ -3,7 +3,7 @@
 부산·경남 숙소 브랜드 런칭 스튜디오 STAYCRAFT의 공식 웹사이트입니다.
 Figma `Main Landing page`(Desktop 1440 · Mobile 390) 디자인을 정적 HTML/CSS/JS로 옮겨 GitHub Pages에 배포합니다.
 
-- 라이브: https://mint-soyoung.github.io/staycraft/
+- 라이브: https://mint-soyoung.github.io/Staycraft/
 - 배포: `main` 브랜치 루트 → GitHub Pages (Jekyll 없이 그대로 서빙, `.nojekyll`)
 
 ## 구조

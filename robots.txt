@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mint-soyoung.github.io/staycraft/sitemap.xml
+Sitemap: https://mint-soyoung.github.io/Staycraft/sitemap.xml
