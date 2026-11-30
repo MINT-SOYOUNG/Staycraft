@@ -104,15 +104,15 @@
 
   /* 조합별 미니 브라우저 카드 사진 */
   var MOCK_PHOTOS = {
-    'pension-sea':     ['assets/img/stay-demo-1.jpg', '바다를 마주한 카라반 스테이 오션뷰'],
-    'guest-sea':       ['assets/img/stay-demo-room.jpg', '바다 빛이 드는 게스트하우스 객실'],
-    'house-sea':       ['assets/img/stay-demo-1.jpg', '바다 앞 독채 스테이 오션뷰'],
-    'pension-forest':  ['assets/img/stay-demo-3.jpg', '숲을 마주한 우드 톤 객실 테라스'],
-    'guest-forest':    ['assets/img/stay-demo-room.jpg', '나무 결이 살아 있는 게스트하우스 객실'],
-    'house-forest':    ['assets/img/stay-demo-3.jpg', '숲에 앉은 독채 스테이 테라스'],
-    'pension-village': ['assets/img/stay-demo-2.jpg', '마을 길가에 선 단독 스테이 외관'],
-    'guest-village':   ['assets/img/stay-demo-room.jpg', '마을집을 고친 게스트하우스 객실'],
-    'house-village':   ['assets/img/stay-demo-2.jpg', '마을을 빌린 독채 스테이 외관']
+    'pension-sea':     ['assets/img/concept-lumina.jpg', '바다를 담은 통창 앞 펜션 침실'],
+    'guest-sea':       ['assets/img/concept-lumina.jpg', '바다 빛이 드는 게스트하우스 객실'],
+    'house-sea':       ['assets/img/concept-lumina.jpg', '바다를 품은 독채 스테이 침실'],
+    'pension-forest':  ['assets/img/concept-grove.jpg', '숲을 마주한 우드 톤 객실'],
+    'guest-forest':    ['assets/img/concept-grove.jpg', '숲이 창으로 들어오는 게스트하우스 객실'],
+    'house-forest':    ['assets/img/concept-grove.jpg', '숲에 앉은 독채 스테이 거실'],
+    'pension-village': ['assets/img/concept-palette.jpg', '마을 한옥을 고친 스테이 마루'],
+    'guest-village':   ['assets/img/concept-palette.jpg', '마을집을 고친 게스트하우스 거실'],
+    'house-village':   ['assets/img/concept-palette.jpg', '마을을 빌린 한옥 독채 스테이']
   };
 
   var TYPE_LABEL = { pension: '펜션', guest: '게스트하우스', house: '독채숙소' };
