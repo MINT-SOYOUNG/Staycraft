@@ -135,19 +135,25 @@
   function currentBrand() { return BRANDS[choice.type + '-' + choice.mood]; }
   function currentConcept() { return CONCEPTS[choice.mood]; }
 
+  var photoToken = 0;
+
   function setMockPhoto(src, alt) {
     if (!mockImg || mockImg.getAttribute('src') === src) {
       if (mockImg && alt) mockImg.alt = alt;
       return;
     }
+    var token = ++photoToken;
     mockImg.classList.add('is-fading');
     var pre = new Image();
     pre.onload = function () {
+      if (token !== photoToken) return;
       mockImg.src = src;
       mockImg.alt = alt;
       requestAnimationFrame(function () { mockImg.classList.remove('is-fading'); });
     };
-    pre.onerror = function () { mockImg.classList.remove('is-fading'); };
+    pre.onerror = function () {
+      if (token === photoToken) mockImg.classList.remove('is-fading');
+    };
     pre.src = src;
   }
 
