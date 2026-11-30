@@ -309,9 +309,9 @@
     <p class="lead">패키지를 눌러 보세요.<br class="br-m"> 포함되는 작업이 강조됩니다.</p>
 
     <div class="package-select" role="group" aria-label="패키지 선택">
-      <button type="button" class="pkg-card is-on" aria-pressed="true" data-pkg="starter">
-        <span class="pkg-name">브랜드 스타터</span>
-        <span class="pkg-price">80만 원</span>
+      <button type="button" class="pkg-card is-on" aria-pressed="true" data-pkg="full">
+        <span class="pkg-name">풀 런칭</span>
+        <span class="pkg-price">350만 원</span>
         <span class="pkg-pick">선택됨</span>
       </button>
       <button type="button" class="pkg-card" aria-pressed="false" data-pkg="launch">
@@ -319,9 +319,9 @@
         <span class="pkg-price">250만 원</span>
         <span class="pkg-pick"></span>
       </button>
-      <button type="button" class="pkg-card" aria-pressed="false" data-pkg="full">
-        <span class="pkg-name">풀 런칭</span>
-        <span class="pkg-price">350만 원</span>
+      <button type="button" class="pkg-card" aria-pressed="false" data-pkg="starter">
+        <span class="pkg-name">브랜드 스타터</span>
+        <span class="pkg-price">80만 원</span>
         <span class="pkg-pick"></span>
       </button>
     </div>
@@ -332,27 +332,27 @@
         <thead>
           <tr>
             <th scope="col">구성</th>
-            <th scope="col" data-col="starter">80만 원</th>
-            <th scope="col" data-col="launch">250만 원</th>
             <th scope="col" data-col="full">350만 원</th>
+            <th scope="col" data-col="launch">250만 원</th>
+            <th scope="col" data-col="starter">80만 원</th>
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">제작 기간</th><td data-col="starter">1주</td><td data-col="launch">3주</td><td data-col="full">4주</td></tr>
-          <tr><th scope="row">숙소 네이밍</th><td data-col="starter">포함</td><td data-col="launch">포함</td><td data-col="full">포함</td></tr>
-          <tr><th scope="row">브랜드 콘셉트 방향</th><td data-col="starter">포함</td><td data-col="launch">포함</td><td data-col="full">포함</td></tr>
-          <tr><th scope="row">인스타 무드보드</th><td data-col="starter">포함</td><td data-col="launch">포함</td><td data-col="full">포함</td></tr>
-          <tr><th scope="row">Figma 브랜드 가이드</th><td class="no" data-col="starter">없음</td><td data-col="launch">포함</td><td data-col="full">포함</td></tr>
-          <tr><th scope="row">브랜드 홈페이지</th><td class="no" data-col="starter">없음</td><td data-col="launch">포함</td><td data-col="full">포함</td></tr>
-          <tr><th scope="row">예약·결제 설계와 연동</th><td class="no" data-col="starter">없음</td><td data-col="launch">포함</td><td data-col="full">포함</td></tr>
-          <tr><th scope="row">인스타그램 채널 설계</th><td class="no" data-col="starter">없음</td><td class="no" data-col="launch">없음</td><td data-col="full">포함</td></tr>
-          <tr><th scope="row">첫 달 콘텐츠 가이드</th><td class="no" data-col="starter">없음</td><td class="no" data-col="launch">없음</td><td data-col="full">12개</td></tr>
+          <tr><th scope="row">제작 기간</th><td data-col="full">4주</td><td data-col="launch">3주</td><td data-col="starter">1주</td></tr>
+          <tr><th scope="row">숙소 네이밍</th><td data-col="full">포함</td><td data-col="launch">포함</td><td data-col="starter">포함</td></tr>
+          <tr><th scope="row">브랜드 콘셉트 방향</th><td data-col="full">포함</td><td data-col="launch">포함</td><td data-col="starter">포함</td></tr>
+          <tr><th scope="row">인스타 무드보드</th><td data-col="full">포함</td><td data-col="launch">포함</td><td data-col="starter">포함</td></tr>
+          <tr><th scope="row">Figma 브랜드 가이드</th><td data-col="full">포함</td><td data-col="launch">포함</td><td class="no" data-col="starter">없음</td></tr>
+          <tr><th scope="row">브랜드 홈페이지</th><td data-col="full">포함</td><td data-col="launch">포함</td><td class="no" data-col="starter">없음</td></tr>
+          <tr><th scope="row">예약·결제 설계와 연동</th><td data-col="full">포함</td><td data-col="launch">포함</td><td class="no" data-col="starter">없음</td></tr>
+          <tr><th scope="row">인스타그램 채널 설계</th><td data-col="full">포함</td><td class="no" data-col="launch">없음</td><td class="no" data-col="starter">없음</td></tr>
+          <tr><th scope="row">첫 달 콘텐츠 가이드</th><td data-col="full">12개</td><td class="no" data-col="launch">없음</td><td class="no" data-col="starter">없음</td></tr>
         </tbody>
       </table>
     </div>
 
     <p class="note">오픈 뒤 월간 SNS 운영·관리는 월 20만 원입니다. 모든 금액은 부가세 별도이며, 구현 범위는 상담에서 확정합니다.</p>
-    <a class="btn btn-solid wide" id="packageCta" href="#contact">브랜드 스타터로 상담 신청</a>
+    <a class="btn btn-solid wide" id="packageCta" href="#contact">풀 런칭으로 상담 신청</a>
   </div>
 </section>
 
@@ -457,7 +457,7 @@
           <span>제작 기간은 얼마나 걸리나요?</span><span class="sign" aria-hidden="true"></span>
         </button>
         <div class="faq-a" id="faq1" role="region">
-          <p>브랜드 스타터 1주, 런칭 패키지 3주, 풀 런칭 4주가 기준입니다.<br>자료 준비와 피드백 속도에 따라 달라질 수 있습니다.</p>
+          <p>풀 런칭 4주, 런칭 패키지 3주, 브랜드 스타터 1주가 기준입니다.<br>자료 준비와 피드백 속도에 따라 달라질 수 있습니다.</p>
         </div>
       </div>
       <div class="faq-item">
@@ -567,9 +567,9 @@
           <label for="pkg">관심 패키지</label>
           <select id="pkg" name="pkg">
             <option value="">선택해 주세요</option>
-            <option value="브랜드 스타터">브랜드 스타터 (80만 원)</option>
-            <option value="런칭 패키지">런칭 패키지 (250만 원)</option>
             <option value="풀 런칭">풀 런칭 (350만 원)</option>
+            <option value="런칭 패키지">런칭 패키지 (250만 원)</option>
+            <option value="브랜드 스타터">브랜드 스타터 (80만 원)</option>
             <option value="아직 모름">아직 모름</option>
           </select>
         </div>
