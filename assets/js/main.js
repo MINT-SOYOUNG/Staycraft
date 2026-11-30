@@ -72,15 +72,15 @@
 
   /* ---------------- 브랜드 미리보기 (LUMINA · GROVE · PALETTE) ---------------- */
   var BRANDS = {
-    'pension-sea':     { name: '물비늘 스테이', tag: '물비늘 · 바다 앞에서 머무는 하루' },
-    'pension-forest':  { name: '이끼재',       tag: '이끼재 · 숲이 머무는 자리' },
-    'pension-village': { name: '다옴',         tag: '다옴 · 마을에 다다른 하루' },
-    'guest-sea':       { name: '파도칸',       tag: '파도칸 · 파도가 머무는 방' },
-    'guest-forest':    { name: '그늘집',       tag: '그늘집 · 나무 그늘 아래 하루' },
-    'guest-village':   { name: '마루채',       tag: '마루채 · 마루에 앉은 저녁' },
-    'house-sea':       { name: '여울채',       tag: '여울채 · 머무는 물결' },
-    'house-forest':    { name: '고요재',       tag: '고요재 · 소리 없는 숲' },
-    'house-village':   { name: '온마을',       tag: '온마을 · 마을을 빌린 하루' }
+    'pension-sea':     { name: '윤슬 스테이', tag: '윤슬 · 바다 빛이 머무는 하루' },
+    'pension-forest':  { name: '담숲 스테이', tag: '담숲 · 숲의 숨을 담은 자리' },
+    'pension-village': { name: '온기 스테이', tag: '온기 · 햇살이 머무는 마당' },
+    'guest-sea':       { name: '해담',         tag: '해담 · 바다를 담은 작은 집' },
+    'guest-forest':    { name: '우드노트',     tag: '우드노트 · 나무 결이 흐르는 방' },
+    'guest-village':   { name: '테라 하우스',  tag: '테라 · 골목의 색을 담은 방' },
+    'house-sea':       { name: '서안',         tag: '서안 · 바다 곁 고요한 독채' },
+    'house-forest':    { name: '포레온',       tag: '포레온 · 숲 안에 놓인 독채' },
+    'house-village':   { name: '사유',         tag: '사유 · 온전히 머무는 한 채' }
   };
 
   /* 분위기별 3대 데모 콘셉트 */
