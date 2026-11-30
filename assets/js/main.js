@@ -70,7 +70,7 @@
   });
   updateCalc();
 
-  /* ---------------- 브랜드 미리보기 ---------------- */
+  /* ---------------- 브랜드 미리보기 (LUMINA · GROVE · PALETTE) ---------------- */
   var BRANDS = {
     'pension-sea':     { name: '물비늘 스테이', tag: '물비늘 · 바다 앞에서 머무는 하루' },
     'pension-forest':  { name: '이끼재',       tag: '이끼재 · 숲이 머무는 자리' },
@@ -83,17 +83,108 @@
     'house-village':   { name: '온마을',       tag: '온마을 · 마을을 빌린 하루' }
   };
 
+  /* 분위기별 3대 데모 콘셉트 */
+  var CONCEPTS = {
+    sea: {
+      key: 'lumina', name: 'LUMINA', tagline: '빛의 물결',
+      font: '명조체 · Noto Serif KR',
+      palette: ['#FBFAF7', '#DCE4EC', '#3D5068', '#142438']
+    },
+    forest: {
+      key: 'grove', name: 'GROVE', tagline: '숲의 숨',
+      font: '고딕체 · Pretendard',
+      palette: ['#FBFAF7', '#DDE5DF', '#B5927A', '#2E4A3F']
+    },
+    village: {
+      key: 'palette', name: 'PALETTE', tagline: '마을의 색',
+      font: '모던 세리프 · Noto Serif KR',
+      palette: ['#FAF7F2', '#ECE8E1', '#C27D5E', '#4A3428']
+    }
+  };
+
+  /* 조합별 미니 브라우저 카드 사진 */
+  var MOCK_PHOTOS = {
+    'pension-sea':     ['assets/img/stay-demo-1.jpg', '바다를 마주한 카라반 스테이 오션뷰'],
+    'guest-sea':       ['assets/img/stay-demo-room.jpg', '바다 빛이 드는 게스트하우스 객실'],
+    'house-sea':       ['assets/img/stay-demo-1.jpg', '바다 앞 독채 스테이 오션뷰'],
+    'pension-forest':  ['assets/img/stay-demo-3.jpg', '숲을 마주한 우드 톤 객실 테라스'],
+    'guest-forest':    ['assets/img/stay-demo-room.jpg', '나무 결이 살아 있는 게스트하우스 객실'],
+    'house-forest':    ['assets/img/stay-demo-3.jpg', '숲에 앉은 독채 스테이 테라스'],
+    'pension-village': ['assets/img/stay-demo-2.jpg', '마을 길가에 선 단독 스테이 외관'],
+    'guest-village':   ['assets/img/stay-demo-room.jpg', '마을집을 고친 게스트하우스 객실'],
+    'house-village':   ['assets/img/stay-demo-2.jpg', '마을을 빌린 독채 스테이 외관']
+  };
+
+  var TYPE_LABEL = { pension: '펜션', guest: '게스트하우스', house: '독채숙소' };
+  var MOOD_LABEL = { sea: '바다', forest: '숲', village: '마을' };
+
   var choice = { type: 'pension', mood: 'sea' };
+  var solutionEl = document.getElementById('solution');
   var nameOut = document.getElementById('previewName');
+  var conceptOut = document.getElementById('previewConcept');
+  var fontOut = document.getElementById('previewFont');
+  var hexOut = document.getElementById('previewHex');
+  var swatchOut = document.getElementById('previewSwatches');
   var mockName = document.getElementById('mockName');
   var mockTag = document.getElementById('mockTag');
+  var mockConcept = document.getElementById('mockConcept');
+  var mockPalette = document.getElementById('mockPalette');
+  var mockImg = document.getElementById('mockImg');
+  var mockReserveBtn = document.getElementById('mockReserveBtn');
+
+  function currentBrand() { return BRANDS[choice.type + '-' + choice.mood]; }
+  function currentConcept() { return CONCEPTS[choice.mood]; }
+
+  function setMockPhoto(src, alt) {
+    if (!mockImg || mockImg.getAttribute('src') === src) {
+      if (mockImg && alt) mockImg.alt = alt;
+      return;
+    }
+    mockImg.classList.add('is-fading');
+    var pre = new Image();
+    pre.onload = function () {
+      mockImg.src = src;
+      mockImg.alt = alt;
+      requestAnimationFrame(function () { mockImg.classList.remove('is-fading'); });
+    };
+    pre.onerror = function () { mockImg.classList.remove('is-fading'); };
+    pre.src = src;
+  }
 
   function paintPreview() {
-    var brand = BRANDS[choice.type + '-' + choice.mood];
-    if (!brand) return;
+    var brand = currentBrand();
+    var concept = currentConcept();
+    if (!brand || !concept) return;
+
+    if (solutionEl) solutionEl.setAttribute('data-concept', concept.key);
+    if (conceptOut) conceptOut.textContent = concept.name + ' · ' + concept.tagline;
     if (nameOut) nameOut.textContent = brand.name;
+    if (fontOut) fontOut.textContent = concept.font;
+    if (hexOut) hexOut.textContent = concept.palette.join(' · ');
+
+    if (swatchOut) {
+      Array.prototype.forEach.call(swatchOut.querySelectorAll('span'), function (sp, i) {
+        if (!concept.palette[i]) return;
+        sp.style.setProperty('--sw', concept.palette[i]);
+        sp.title = concept.palette[i];
+      });
+    }
+    if (mockPalette) {
+      Array.prototype.forEach.call(mockPalette.querySelectorAll('i'), function (dot, i) {
+        if (concept.palette[i]) dot.style.setProperty('--sw', concept.palette[i]);
+      });
+    }
+
+    if (mockConcept) mockConcept.textContent = concept.name;
     if (mockName) mockName.textContent = brand.name.split(' ')[0];
     if (mockTag) mockTag.textContent = brand.tag;
+
+    var photo = MOCK_PHOTOS[choice.type + '-' + choice.mood];
+    if (photo) setMockPhoto(photo[0], photo[1]);
+
+    if (mockReserveBtn) {
+      mockReserveBtn.setAttribute('aria-label', concept.name + ' · ' + brand.name + ' 조합으로 상담 신청');
+    }
   }
 
   document.querySelectorAll('.chips').forEach(function (group) {
@@ -109,20 +200,26 @@
     });
   });
 
-  /* 미리보기 조합을 상담 신청 폼으로 넘김 */
-  var previewCta = document.getElementById('previewCta');
-  if (previewCta) {
-    previewCta.addEventListener('click', function () {
-      var typeSelect = document.getElementById('type');
-      var msg = document.getElementById('message');
-      var typeMap = { pension: '펜션', guest: '게스트하우스', house: '독채숙소' };
-      var moodMap = { sea: '바다', forest: '숲', village: '마을' };
-      if (typeSelect) typeSelect.value = typeMap[choice.type] || '';
-      if (msg && !msg.value) {
-        msg.value = '브랜드 미리보기에서 ' + (typeMap[choice.type] || '') + ' · ' + (moodMap[choice.mood] || '') + ' 조합으로 상담을 신청합니다.';
-      }
-    });
+  paintPreview();
+
+  /* 미리보기 조합을 상담 신청 폼으로 넘기기 */
+  function fillInquiry() {
+    var brand = currentBrand();
+    var concept = currentConcept();
+    if (!brand || !concept) return;
+    var typeSelect = document.getElementById('type');
+    var msg = document.getElementById('message');
+    if (typeSelect) typeSelect.value = TYPE_LABEL[choice.type] || '';
+    if (msg && !msg.value) {
+      msg.value = '브랜드 미리보기에서 ' + concept.name + ' · ' + brand.name +
+        ' (' + (TYPE_LABEL[choice.type] || '') + ' · ' + (MOOD_LABEL[choice.mood] || '') +
+        ') 조합으로 상담을 신청합니다.';
+    }
   }
+
+  var previewCta = document.getElementById('previewCta');
+  if (previewCta) previewCta.addEventListener('click', fillInquiry);
+  if (mockReserveBtn) mockReserveBtn.addEventListener('click', fillInquiry);
 
   /* ---------------- 패키지 선택 ---------------- */
   var PKG = {
@@ -232,7 +329,7 @@
 
       if (status) {
         status.className = 'form-status';
-        status.textContent = '메일 앱이 열리면 그대로 보내 주세요. 열리지 않으면 ' + CONTACT_EMAIL + ' 또는 010-2593-1131로 내용을 보내 주셔도 됩니다.';
+        status.textContent = '메일 앱이 열리면 그대로 보내 주세요. 열리지 않으면 ' + CONTACT_EMAIL + '로 내용을 보내 주셔도 됩니다.';
       }
     });
   }
