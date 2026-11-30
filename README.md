@@ -50,4 +50,4 @@ assets/img/             확정 로고 SVG (심볼 · 가로형 · 반전형 · �
 
 ## 문의
 
-yangstaycraft@gmail.com · 010-2593-1131
+yangstaycraft@gmail.com
