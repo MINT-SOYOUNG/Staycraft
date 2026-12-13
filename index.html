@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- Google tag (GTM-TSHSPNKK) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSHSPNKK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STAYCRAFT · 부산·경남 숙소 브랜드 런칭 스튜디오</title>
@@ -42,6 +49,32 @@
   "founder": { "@type": "Person", "name": "양소영", "jobTitle": "대표" },
   "priceRange": "800,000원 ~ 3,500,000원"
 }
+</script>
+<script>
+  /* 주요 CTA 클릭 기록 (Google 태그 dataLayer로 전달) */
+  (function () {
+    function push(payload) {
+      try { (window.dataLayer = window.dataLayer || []).push(payload); } catch (e) {}
+    }
+    function areaOf(el) {
+      var host = el.closest ? el.closest('header, footer, section') : null;
+      if (!host) return 'page';
+      if (host.tagName === 'HEADER') return 'header';
+      if (host.tagName === 'FOOTER') return 'footer';
+      return host.id || 'section';
+    }
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('a[href], button') : null;
+      if (!el) return;
+      var href = el.getAttribute('href') || '';
+      var text = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+      if (href.indexOf('mailto:') === 0) {
+        push({ event: 'contact_click', method: 'email', link_text: text, area: areaOf(el) });
+      } else if (href === '#contact') {
+        push({ event: 'inquiry_cta_click', link_text: text, area: areaOf(el) });
+      }
+    }, true);
+  })();
 </script>
 </head>
 <body>

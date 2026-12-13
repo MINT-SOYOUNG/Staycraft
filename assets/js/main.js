@@ -331,6 +331,18 @@
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(body);
 
+      if (window.dataLayer) {
+        try {
+          window.dataLayer.push({
+            event: 'inquiry_form_submit',
+            inquiry_region: document.getElementById('region').value || '',
+            inquiry_type: document.getElementById('type').value || '',
+            inquiry_stage: document.getElementById('stage').value || '',
+            inquiry_package: document.getElementById('pkg').value || ''
+          });
+        } catch (err) {}
+      }
+
       window.location.href = mailto;
 
       if (status) {
