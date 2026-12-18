@@ -35,8 +35,11 @@ body{
 }
 button{font-family:inherit}
 
-.viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
-#stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.viewport{position:fixed;inset:0;overflow:hidden}
+#stage{
+  position:absolute;left:50%;top:50%;width:1600px;height:900px;
+  transform:translate(-50%,-50%) scale(1);transform-origin:center center;
+}
 
 /* ---------- 슬라이드 기본 ---------- */
 .slide{
@@ -424,9 +427,9 @@ body.is-black .hud{opacity:.25}
 @media (max-width:900px) and (orientation:portrait){
   .rotate-hint{
     display:block;position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:45;
-    padding:9px 16px;border-radius:999px;background:rgba(9,22,35,.82);color:#fff;
-    font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
-    box-shadow:0 8px 24px rgba(0,0,0,.3);animation:hint-out .8s ease 5s forwards;
+    padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);
+    font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+    box-shadow:0 8px 24px rgba(0,0,0,.4);animation:hint-out .8s ease 5s forwards;
   }
 }
 @keyframes hint-out{to{opacity:0;visibility:hidden}}
@@ -441,7 +444,8 @@ body.is-black .hud{opacity:.25}
   @page{size:1600px 900px;margin:0}
   html,body{overflow:visible;background:#fff;height:auto}
   .viewport{position:static;display:block;overflow:visible}
-  #stage{transform:none!important;width:1600px;height:auto}
+  #stage{left:0;top:0;transform:none!important;width:1600px;height:auto}
+  #stage{transform:translate(-50%,-50%) scale(1)!important;width:1600px;height:auto}
   .slide{
     position:relative!important;opacity:1!important;visibility:visible!important;
     display:block!important;width:1600px;height:900px;

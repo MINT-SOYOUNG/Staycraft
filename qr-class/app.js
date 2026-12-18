@@ -31,7 +31,7 @@
     var w = viewport.clientWidth || window.innerWidth;
     var h = viewport.clientHeight || window.innerHeight;
     var s = Math.min(w / 1600, h / 900);
-    stage.style.transform = 'scale(' + s + ')';
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
   }
   fit();
   window.addEventListener('resize', fit);
