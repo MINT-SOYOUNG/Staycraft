@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR 코드 생활 활용법 · 강사 양소영</title>
+<meta name="description" content="스마트폰 QR코드 생활 활용법 — 보이스피싱·큐싱 예방부터 찍는 법, 실습, OX 퀴즈까지 20장 웹 슬라이드. 강사 양소영">
+<meta name="theme-color" content="#0E2439">
+<meta property="og:title" content="QR 코드 생활 활용법">
+<meta property="og:description" content="보이스피싱·큐싱 예방부터 QR 찍는 법, 실습까지 — 20장 웹 슬라이드">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="viewport" id="viewport">
+<main id="stage" aria-label="QR 코드 생활 활용법 슬라이드">
+
+  <!-- 1 표지 -->
+  <section class="slide slide--dark is-active" id="sl-1" data-label="표지">
+    <img class="motif motif--cover" src="assets/img/qr-motif.svg" alt="" aria-hidden="true">
+    <div class="cover">
+      <p class="kicker kicker--on-dark">스마트폰 생활교육</p>
+      <h1 class="cover__title"><span>QR 코드</span><span class="cover__title-aqua">생활 활용법</span></h1>
+      <div class="cover__meta">
+        <span class="cover__by">강사 양소영</span>
+        <span class="cover__bar" aria-hidden="true"></span>
+        <span class="cover__field">디지털 생활교육 · QR 클래스</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 강사 소개 -->
+  <section class="slide" id="sl-2" data-label="강사 소개">
+    <div class="pad grid-intro">
+      <div class="portrait">
+        <img class="portrait__img" src="assets/img/instructor.webp" alt="강사 양소영 프로필 사진">
+      </div>
+      <div class="intro">
+        <p class="kicker">SMART LIFE / INSTRUCTOR</p>
+        <h2 class="h2">강사 소개</h2>
+        <div class="nameblock">
+          <p class="nameblock__role">DIGITAL LIFE EDUCATOR</p>
+          <p class="nameblock__ko">양소영 <span>Eunice Y</span></p>
+          <p class="nameblock__tag">배우고, 연결하고,<br>즐기는 디지털 일상</p>
+        </div>
+        <ul class="rows">
+          <li class="row">
+            <span class="row__no">01</span>
+            <div class="row__body"><p class="row__t">스마트폰 생활교육</p><p class="row__s">시니어 대상 스마트폰 활용 교육</p></div>
+          </li>
+          <li class="row">
+            <span class="row__no">02</span>
+            <div class="row__body"><p class="row__t">AI·창작 교육</p><p class="row__s">AI 음악 창작 및 그림책 교육 수료</p></div>
+          </li>
+          <li class="row">
+            <span class="row__no">03</span>
+            <div class="row__body"><p class="row__t">기획·디자인</p><p class="row__s">기획마케팅 및 콘텐츠 디자인</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="mark">EUNICE Y · 02</p>
+  </section>
+
+  <!-- 3 오늘 함께 배울 내용 -->
+  <section class="slide" id="sl-3" data-label="오늘 함께 배울 내용">
+    <div class="pad grid-agenda">
+      <div class="agenda__head">
+        <p class="kicker">SMART LIFE / CONTENTS</p>
+        <h2 class="h2 h2--two">오늘 함께<br>배울 내용</h2>
+      </div>
+      <ul class="rows rows--agenda">
+        <li class="row">
+          <span class="row__no">01</span>
+          <div class="row__body"><p class="row__t">보이스피싱 예방</p><p class="row__s">유형 · 큐싱 · 대처 방법</p></div>
+        </li>
+        <li class="row">
+          <span class="row__no">02</span>
+          <div class="row__body"><p class="row__t">QR코드와 일상</p><p class="row__s">생활 속 활용 사례</p></div>
+        </li>
+        <li class="row">
+          <span class="row__no">03</span>
+          <div class="row__body"><p class="row__t">찍는 법 &amp; 꿀팁</p><p class="row__s">안 될 때 · 사진 속 QR</p></div>
+        </li>
+        <li class="row">
+          <span class="row__no">04</span>
+          <div class="row__body"><p class="row__t">직접 따라 하기</p><p class="row__s">미러링 · 실습 · OX 퀴즈</p></div>
+        </li>
+      </ul>
+    </div>
+    <p class="mark">EUNICE Y · 03</p>
+  </section>
+
+  <!-- 4 보이스피싱이란? -->
+  <section class="slide slide--alert" id="sl-4" data-label="보이스피싱이란?">
+    <div class="pad">
+      <p class="kicker">VOICE PHISHING / 보이스피싱</p>
+      <h2 class="h2">보이스피싱이란?</h2>
+      <p class="lead">전화·문자·메신저로 사람을 속여<br>돈이나 개인정보를 빼가는 사기예요.</p>
+      <p class="flag">대표적인 수법 3가지</p>
+      <div class="cards cards--3">
+        <div class="card"><span class="card__no">01</span><p class="card__t">기관 사칭</p><p class="card__b">검찰·경찰·<br>금감원이라며</p></div>
+        <div class="card"><span class="card__no">02</span><p class="card__t">가족 사칭</p><p class="card__b">“엄마, 폰이<br>고장났어”</p></div>
+        <div class="card"><span class="card__no">03</span><p class="card__t">대출 빙자</p><p class="card__b">“싼 이자로<br>바꿔 드려요”</p></div>
+      </div>
+      <p class="source">출처: KB국민은행 KB Think · 금융위원회 정책브리핑(2024.9)</p>
+    </div>
+    <p class="mark">EUNICE Y · 04</p>
+  </section>
+
+  <!-- 5 큐싱 -->
+  <section class="slide slide--alert" id="sl-5" data-label="큐싱(QR+피싱)">
+    <div class="pad">
+      <p class="kicker">VOICE PHISHING</p>
+      <h2 class="h2">큐싱<span class="h2__sub">QR + 피싱</span></h2>
+      <p class="lead">가짜 QR로 악성 앱·가짜 사이트에 연결해<br>개인정보·금융정보를 빼가는 사기예요.</p>
+      <p class="flag">의심되면 바로 이렇게 대처하세요!</p>
+      <div class="cards cards--3">
+        <div class="card"><span class="card__no">01</span><p class="card__t">비행기 모드</p><p class="card__b">바로 켜서<br>통신 끊기</p></div>
+        <div class="card"><span class="card__no">02</span><p class="card__t">은행에 연락</p><p class="card__b">계좌<br>지급정지 요청</p></div>
+        <div class="card"><span class="card__no">03</span><p class="card__t">신고·상담</p><p class="card__b">경찰 112<br>상담 118</p></div>
+      </div>
+      <p class="source">출처: 경찰청(2024.3) · 과기정통부·경찰청 등 합동 발표(2024.10)</p>
+    </div>
+    <p class="mark">EUNICE Y · 05</p>
+  </section>
+
+  <!-- 6 영상 -->
+  <section class="slide slide--video" id="sl-6" data-label="큐싱 예방 45초 영상">
+    <div class="pad pad--video">
+      <div class="video__head">
+        <p class="kicker">DIGITAL LITERACY / VIDEO</p>
+        <h2 class="h2 h2--center">내가 찍은 QR코드가 가짜라면?</h2>
+      </div>
+      <div class="video__frame">
+        <video id="qshing-video" controls playsinline preload="metadata"
+               poster="assets/img/video-poster.jpg" width="1920" height="1080">
+          <source src="assets/video/qr-qshing-45s.mp4" type="video/mp4">
+          브라우저가 영상을 재생하지 못합니다. 아래 파일을 내려받아 재생해 주세요.
+        </video>
+      </div>
+      <p class="video__cap">큐싱 예방 45초 가이드 영상<span>재생 버튼을 클릭하세요 · 오프라인 재생 가능</span></p>
+    </div>
+    <p class="mark">EUNICE Y · 06</p>
+  </section>
+
+  <!-- 7 인포그래픽 -->
+  <section class="slide slide--poster" id="sl-7" data-label="QR코드 보안 3단 인포그래픽">
+    <img class="poster" src="assets/img/infographic.jpg" alt="QR코드 보안 및 큐싱 예방 구조 3단 인포그래픽 — 스캔과 위험 노출, URL 검점 게이트웨이, 안전 실행 및 긴급 대응">
+    <p class="mark mark--light">EUNICE Y · 07</p>
+  </section>
+
+  <!-- 8 이런 말은 100% 사기! -->
+  <section class="slide slide--alert" id="sl-8" data-label="이런 말은 100% 사기!">
+    <div class="pad">
+      <p class="kicker">VOICE PHISHING / 주의</p>
+      <h2 class="h2">이런 말은 100% 사기!</h2>
+      <p class="lead">수사기관·금융기관이라며 정보나 돈을 요구하면<br>100% 사기예요.</p>
+      <p class="flag">이 말을 들으면 바로 전화를 끊으세요!</p>
+      <div class="cards cards--3">
+        <div class="card"><span class="card__no">01</span><p class="card__t">앱 설치</p><p class="card__b">“이 앱을<br>설치하세요”</p></div>
+        <div class="card"><span class="card__no">02</span><p class="card__t">계좌 이체</p><p class="card__b">“안전계좌로<br>옮기세요”</p></div>
+        <div class="card"><span class="card__no">03</span><p class="card__t">현금 전달</p><p class="card__b">“현금을 찾아<br>직원에게 주세요”</p></div>
+      </div>
+      <p class="source">출처: 금융위원회 정책브리핑(2024.9) · KB국민은행 KB Think</p>
+    </div>
+    <p class="mark">EUNICE Y · 08</p>
+  </section>
+
+  <!-- 9 당했다면 바로! -->
+  <section class="slide slide--alert" id="sl-9" data-label="당했다면 바로!">
+    <div class="pad">
+      <p class="kicker">VOICE PHISHING / 피해 대처</p>
+      <h2 class="h2">당했다면 바로!</h2>
+      <p class="lead">돈을 보냈다면 빨리 연락할수록 좋아요.<br>아래 순서대로 바로 연락하세요.</p>
+      <p class="flag">이 순서대로 하세요!</p>
+      <div class="cards cards--3">
+        <div class="card"><span class="card__no">01</span><p class="card__t">지급정지</p><p class="card__b">은행 고객센터<br>또는 금감원 1332</p></div>
+        <div class="card"><span class="card__no">02</span><p class="card__t">경찰 신고</p><p class="card__b">국번 없이 112<br>피해 신고</p></div>
+        <div class="card"><span class="card__no">03</span><p class="card__t">환급 신청</p><p class="card__b">은행에<br>피해금 환급 신청</p></div>
+      </div>
+      <p class="source">출처: 금융위원회 정책브리핑 ‘보이스피싱 예방과 피해구제 신청 방법’(2024.9)</p>
+    </div>
+    <p class="mark">EUNICE Y · 09</p>
+  </section>
+
+  <!-- 10 QR로 이런 일을 해요! -->
+  <section class="slide" id="sl-10" data-label="QR로 이런 일을 해요!">
+    <div class="pad">
+      <p class="kicker">SMART LIFE / QR CLASS</p>
+      <h2 class="h2">QR로 이런 일을 해요!</h2>
+      <p class="lead lead--oneline">와이파이 연결도 QR 한 번이면 끝!</p>
+      <div class="qrcards">
+        <div class="qrcard">
+          <div class="qrcard__head"><span class="card__no">01</span><p class="card__t">메뉴·주문</p></div>
+          <div class="qrcard__figure"><img src="assets/img/qr-menu.png" alt="메뉴 보기 QR 코드"></div>
+          <p class="qrcard__label">메뉴 보기</p>
+          <p class="qrcard__hint">스마트폰으로 스캔해 주세요</p>
+        </div>
+        <div class="qrcard">
+          <div class="qrcard__head"><span class="card__no">02</span><p class="card__t">관광 안내</p></div>
+          <div class="qrcard__figure"><img src="assets/img/qr-visitbusan.png" alt="부산관광 공식 사이트 QR 코드"></div>
+          <p class="qrcard__label">관광 안내</p>
+          <p class="qrcard__hint">스마트폰으로 스캔해 주세요</p>
+        </div>
+        <div class="qrcard">
+          <div class="qrcard__head"><span class="card__no">03</span><p class="card__t">행사 자료</p></div>
+          <div class="qrcard__figure"><img src="assets/img/qr-event.png" alt="행사 자료 QR 코드"></div>
+          <p class="qrcard__label">행사 자료 보기</p>
+          <p class="qrcard__hint">스마트폰으로 스캔해 주세요</p>
+        </div>
+      </div>
+    </div>
+    <p class="mark">EUNICE Y · 10</p>
+  </section>
+
+  <!-- 11 갤럭시 카메라 3단계 -->
+  <section class="slide" id="sl-11" data-label="SAMSUNG Galaxy — 찍는 3단계">
+    <div class="pad">
+      <p class="kicker">SMART LIFE / QR CLASS</p>
+      <h2 class="h2">SAMSUNG Galaxy</h2>
+      <p class="lead lead--oneline">아이폰도 똑같아요! 기본 카메라로 비추면 끝</p>
+      <div class="steps3">
+        <figure class="steps3__item">
+          <div class="phone phone--camera">
+            <div class="phone__screen">
+              <span class="phone__lens"></span>
+              <span class="phone__mode">사진</span>
+              <span class="phone__shutter"></span>
+            </div>
+          </div>
+          <figcaption><span class="steps3__no">01</span>기본 카메라를 열어요.</figcaption>
+        </figure>
+        <figure class="steps3__item">
+          <div class="phone phone--scan">
+            <div class="phone__screen">
+              <div class="scanbox"><img src="assets/img/qr-visitbusan.png" alt=""><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <figcaption><span class="steps3__no">02</span>QR 전체가 보이게 비춰요.</figcaption>
+        </figure>
+        <figure class="steps3__item">
+          <div class="phone phone--link">
+            <div class="phone__screen phone__screen--link">
+              <p class="urlchip">visitbusan.net</p>
+              <p class="urlhint">화면 위 주소를 눌러요</p>
+            </div>
+          </div>
+          <figcaption><span class="steps3__no">03</span>나타난 주소를 확인해요.</figcaption>
+        </figure>
+      </div>
+      <p class="note">※ 촬영 버튼은 누르지 마세요!</p>
+    </div>
+    <p class="mark">EUNICE Y · 11</p>
+  </section>
+
+  <!-- 12 일상 속 QR -->
+  <section class="slide" id="sl-12" data-label="일상 속 QR, 이렇게 써요!">
+    <div class="pad">
+      <p class="kicker">SMART LIFE / QR CLASS</p>
+      <h2 class="h2">일상 속 QR, 이렇게 써요!</h2>
+      <p class="lead lead--oneline">식당·카페에서도 당황하지 마세요</p>
+      <div class="usecards">
+        <div class="usecard">
+          <span class="usecard__emoji"><img src="assets/img/emoji-coffee.png" alt=""></span>
+          <p class="usecard__no">01</p>
+          <p class="usecard__t">테이블 메뉴 주문</p>
+          <p class="usecard__sub">테이블 위 QR을 찍으면<br>메뉴판이 바로 열려요</p>
+          <p class="pill">주문까지 한 번에</p>
+        </div>
+        <div class="usecard">
+          <span class="usecard__emoji"><img src="assets/img/emoji-wifi.png" alt=""></span>
+          <p class="usecard__no">02</p>
+          <p class="usecard__t">와이파이 자동 연결</p>
+          <p class="usecard__sub">매장 와이파이 QR은<br>비밀번호 없이 연결돼요</p>
+          <p class="pill">한 번 찍으면 끝</p>
+        </div>
+        <div class="usecard">
+          <span class="usecard__emoji"><img src="assets/img/emoji-phone.png" alt=""></span>
+          <p class="usecard__no">03</p>
+          <p class="usecard__t">주차·영수증 정산</p>
+          <p class="usecard__sub">주차 정산과 영수증도<br>QR로 바로 끝내요</p>
+          <p class="pill">계산대 줄이 짧아져요</p>
+        </div>
+      </div>
+    </div>
+    <p class="mark">EUNICE Y · 12</p>
+  </section>
+
+  <!-- 13 안 찍힐 때 -->
+  <section class="slide" id="sl-13" data-label="QR이 안 찍힐 때는?">
+    <div class="pad">
+      <p class="kicker">SMART LIFE / QR CLASS</p>
+      <h2 class="h2">QR이 안 찍힐 때는?</h2>
+      <div class="cols cols--tall">
+        <div class="col"><span class="col__no">01</span><p class="col__t">설정 켜기</p><p class="col__b">카메라 설정에서<br>‘QR 코드 스캔’ 켜기</p></div>
+        <div class="col"><span class="col__no">02</span><p class="col__t">렌즈 닦기</p><p class="col__b">부드러운 천으로<br>살살 닦아요</p></div>
+        <div class="col"><span class="col__no">03</span><p class="col__t">거리 맞추기</p><p class="col__b">한 뼘 떨어져서<br>QR 전체가 보이게</p></div>
+      </div>
+    </div>
+    <p class="mark">EUNICE Y · 13</p>
+  </section>
+
+  <!-- 14 카메라 말고 이렇게도 -->
+  <section class="slide" id="sl-14" data-label="카메라 말고 이렇게도!">
+    <div class="pad">
+      <p class="kicker">SMART LIFE / QR CLASS</p>
+      <h2 class="h2">카메라 말고 이렇게도!</h2>
+      <div class="cols cols--tall">
+        <div class="col"><span class="col__no">01</span><p class="col__t">빠른 설정</p><p class="col__b">위에서 내려서<br>‘QR 코드 스캔’</p></div>
+        <div class="col"><span class="col__no">02</span><p class="col__t">네이버 앱</p><p class="col__b">검색창 옆<br>렌즈 아이콘</p></div>
+        <div class="col"><span class="col__no">03</span><p class="col__t">사진 속 QR</p><p class="col__b">카톡으로 받은 QR도<br>갤러리에서 읽기</p></div>
+      </div>
+    </div>
+    <p class="mark">EUNICE Y · 14</p>
+  </section>
+
+  <!-- 15 미러링 -->
+  <section class="slide" id="sl-15" data-label="같이 따라 해요! 갤럭시 미러링">
+    <div class="pad">
+      <p class="kicker">SMART LIFE / 미러링 실습</p>
+      <h2 class="h2">같이 따라 해요! 갤럭시 미러링</h2>
+      <div class="shots">
+        <figure class="shot">
+          <div class="shot__img"><img src="assets/img/phone-1.webp" alt="갤럭시 빠른 설정을 두 손가락으로 내린 화면"></div>
+          <figcaption><span class="shot__no">01</span><b>빠른 설정</b><em>두 손가락으로<br>위에서 내리기</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot__img"><img src="assets/img/phone-2.webp" alt="Smart View 아이콘을 누르는 화면"></div>
+          <figcaption><span class="shot__no">02</span><b>Smart View</b><em>스마트뷰<br>아이콘 누르기</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot__img"><img src="assets/img/phone-3.webp" alt="연결할 TV를 고르는 화면"></div>
+          <figcaption><span class="shot__no">03</span><b>TV 선택</b><em>내 화면이<br>크게 나와요!</em></figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="mark">EUNICE Y · 15</p>
+  </section>
+
+  <!-- 16 미션 부산 -->
+  <section class="slide slide--mission" id="sl-16" data-label="미션. 부산 여행 정보를 열어보세요.">
+    <div class="pad grid-mission">
+      <div class="qrcard qrcard--big">
+        <div class="qrcard__figure"><img src="assets/img/qr-visitbusan.png" alt="visitbusan.net QR 코드"></div>
+        <p class="qrcard__cap">스마트폰 카메라로 비춰 보세요</p>
+      </div>
+      <div class="mission__copy">
+        <p class="mission__tag">미션</p>
+        <h2 class="h2 h2--mission">부산 여행 정보를<br>열어보세요.</h2>
+        <p class="mission__label">부산관광 공식 사이트</p>
+        <p class="mission__url">visitbusan.net</p>
+        <hr class="mission__rule">
+        <p class="mission__how">카메라를 열고 비춰보세요.<br>주소를 확인한 후 접속하세요.</p>
+      </div>
+    </div>
+    <p class="mark">EUNICE Y · 16</p>
+  </section>
+
+  <!-- 17 미션 음악 -->
+  <section class="slide slide--mission" id="sl-17" data-label="이번엔 음악을 열어볼까요?">
+    <div class="pad grid-mission">
+      <div class="qrcard qrcard--big">
+        <div class="qrcard__figure"><img src="assets/img/qr-stillstories.png" alt="STILL STORIES 유튜브 채널 QR 코드"></div>
+        <p class="qrcard__cap">스마트폰 카메라로 비춰 보세요</p>
+      </div>
+      <div class="mission__copy">
+        <p class="mission__tag">두 번째 미션</p>
+        <h2 class="h2 h2--mission">이번엔 음악을<br>열어볼까요?</h2>
+        <p class="mission__label">유튜브 채널</p>
+        <p class="mission__url mission__url--sm">STILL STORIES</p>
+        <hr class="mission__rule">
+        <p class="mission__how">카메라로 비추고 화면 위<br>주소를 눌러 보세요</p>
+      </div>
+    </div>
+    <p class="mark">EUNICE Y · 17</p>
+  </section>
+
+  <!-- 18 OX 퀴즈 -->
+  <section class="slide slide--quiz" id="sl-18" data-label="OX 퀴즈">
+    <div class="pad">
+      <p class="kicker kicker--center">SMART LIFE / QR CLASS</p>
+      <h2 class="h2 h2--center">OX 퀴즈</h2>
+      <div class="quiz">
+        <div class="quiz__item">
+          <p class="quiz__label">OX 퀴즈 1</p>
+          <p class="quiz__q">카톡으로 받은 사진 속<br>QR코드도 다시 찍을 수 있다?</p>
+          <div class="quiz__btns">
+            <button class="ox" data-ox="O" type="button">O</button>
+            <button class="ox" data-ox="X" type="button">X</button>
+          </div>
+        </div>
+        <div class="quiz__item">
+          <p class="quiz__label">OX 퀴즈 2</p>
+          <p class="quiz__q">모르는 QR 코드에서 앱 설치를<br>요구하면 설치해도 된다?</p>
+          <div class="quiz__btns">
+            <button class="ox" data-ox="O" type="button">O</button>
+            <button class="ox" data-ox="X" type="button">X</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="mark">EUNICE Y · 18</p>
+  </section>
+
+  <!-- 19 마무리 -->
+  <section class="slide slide--dark" id="sl-19" data-label="열고, 비추고, 확인하고!">
+    <img class="motif motif--close" src="assets/img/qr-motif.svg" alt="" aria-hidden="true">
+    <div class="closing">
+      <h2 class="closing__big">열고, 비추고,<br>확인하고!</h2>
+      <p class="closing__sub">편리하게 배우고,<br>안전하게 연결하세요.</p>
+      <p class="closing__note">안전교육 참고: 금융감독원 www.fss.or.kr</p>
+    </div>
+    <p class="mark mark--on-dark">EUNICE Y · 19</p>
+  </section>
+
+  <!-- 20 감사합니다 -->
+  <section class="slide slide--dark slide--end" id="sl-20" data-label="감사합니다.">
+    <img class="motif motif--cover" src="assets/img/qr-motif.svg" alt="" aria-hidden="true">
+    <div class="closing closing--end">
+      <h2 class="closing__big closing__big--center">감사합니다.</h2>
+      <p class="closing__sub closing__sub--center">오늘도 안전하고 즐거운<br>디지털 생활을 응원합니다.</p>
+      <p class="closing__by">강사 양소영 · EUNICE Y</p>
+    </div>
+    <p class="mark mark--on-dark">EUNICE Y · 20</p>
+  </section>
+
+</main>
+</div>
+
+<!-- 조작 바 -->
+<div class="hud" id="hud">
+  <button class="hud__btn" id="btn-prev" type="button" aria-label="이전 슬라이드">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+  </button>
+  <div class="hud__count"><b id="cur">01</b><span>/</span><span id="total">20</span></div>
+  <button class="hud__btn" id="btn-next" type="button" aria-label="다음 슬라이드">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <span class="hud__sep" aria-hidden="true"></span>
+  <button class="hud__btn hud__btn--icon" id="btn-full" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+  <button class="hud__btn hud__btn--icon" id="btn-index" type="button" aria-label="슬라이드 목록" title="목차 (G)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/></svg>
+  </button>
+  <button class="hud__btn hud__btn--icon" id="btn-help" type="button" aria-label="단축키 도움말" title="도움말 (?)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.8.7-.8 1.2v.6"/><path d="M12 16.6v.1"/></svg>
+  </button>
+</div>
+<div class="progress"><i id="progress-bar"></i></div>
+<div class="rotate-hint" aria-hidden="true">휴대폰을 가로로 돌리면 더 크게 볼 수 있어요</div>
+
+<div class="index" id="index" hidden>
+  <div class="index__grid" id="index-grid">
+    <div class="index__head"><h3>슬라이드 목록</h3><p>번호를 누르면 그 장으로 이동합니다 · G 키로 닫기</p></div>
+  </div>
+</div>
+
+<div class="help" id="help" hidden>
+  <div class="help__card">
+    <h3>발표 키 안내</h3>
+    <dl>
+      <div><dt>→ &nbsp;Space</dt><dd>다음 장</dd></div>
+      <div><dt>← &nbsp;Shift+Space</dt><dd>이전 장</dd></div>
+      <div><dt>Home &nbsp;End</dt><dd>처음 · 마지막</dd></div>
+      <div><dt>F</dt><dd>전체화면</dd></div>
+      <div><dt>B</dt><dd>화면 가리기</dd></div>
+      <div><dt>G</dt><dd>슬라이드 목록</dd></div>
+      <div><dt>?</dt><dd>이 안내 닫기/열기</dd></div>
+    </dl>
+    <p>주소 끝에 <b>#6</b>처럼 번호를 붙이면 그 장으로 바로 열립니다.</p>
+    <button type="button" id="help-close">닫기</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
