@@ -145,17 +145,24 @@
   });
   poke();
 
-  /* ---------- OX 퀴즈 선택 표시 ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('.quiz__item'), function (item) {
-    var btns = Array.prototype.slice.call(item.querySelectorAll('.ox'));
-    btns.forEach(function (b) {
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () {
-        var wasOn = b.getAttribute('aria-pressed') === 'true';
-        btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-        b.setAttribute('aria-pressed', wasOn ? 'false' : 'true');
+  /* ---------- OX 퀴즈 정답 ----------
+     원본 PPT 처럼 정답(O·X)은 처음에는 숨겨 두고, 문제를 누르면 페이드 인 한다. */
+  function revealAnswer(n) {
+    Array.prototype.forEach.call(document.querySelectorAll('.slide .ans[data-ans="' + n + '"]'),
+      function (img) { img.classList.toggle('is-on'); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.slide .hot, .slide .ans'), function (el) {
+    function act(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      revealAnswer(el.getAttribute('data-ans'));
+    }
+    el.addEventListener('click', act);
+    if (el.tagName !== 'BUTTON') {
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') act(e);
       });
-    });
+    }
   });
 
   /* ---------- 이벤트 ---------- */
