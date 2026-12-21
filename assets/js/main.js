@@ -4,6 +4,11 @@
 
   var CONTACT_EMAIL = 'yangstaycraft@gmail.com';
 
+  /* ---------------- GA4 이벤트 기록 (Google 태그 dataLayer로 전달) ---------------- */
+  function pushDataLayer(payload) {
+    try { (window.dataLayer = window.dataLayer || []).push(payload); } catch (e) {}
+  }
+
   /* ---------------- header ---------------- */
   var header = document.getElementById('siteHeader');
   var navToggle = document.getElementById('navToggle');
@@ -69,6 +74,43 @@
     if (el) el.addEventListener('input', updateCalc);
   });
   updateCalc();
+
+  /* 수수료 계산기 사용 이벤트: 슬라이더를 멈추거나 값이 확정됐을 때 1회만 전송 */
+  var calcPushTimer = null;
+  var lastCalcSig = rateEl && nightsEl && feeEl
+    ? [Number(rateEl.value), Number(nightsEl.value), Number(feeEl.value)].join('|')
+    : '';
+
+  function pushCalcUse() {
+    calcPushTimer = null;
+    if (!rateEl || !nightsEl || !feeEl) return;
+    var values = [Number(rateEl.value), Number(nightsEl.value), Number(feeEl.value)];
+    var sig = values.join('|');
+    if (sig === lastCalcSig) return;
+    lastCalcSig = sig;
+    pushDataLayer({
+      event: 'fee_calculator_use',
+      nightly_rate: values[0],
+      nights_per_month: values[1],
+      commission_rate: values[2]
+    });
+  }
+
+  function scheduleCalcUse() {
+    if (calcPushTimer) clearTimeout(calcPushTimer);
+    calcPushTimer = setTimeout(pushCalcUse, 700);
+  }
+
+  [rateEl, nightsEl, feeEl].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('input', scheduleCalcUse);
+    el.addEventListener('change', function () {
+      if (calcPushTimer) {
+        clearTimeout(calcPushTimer);
+        pushCalcUse();
+      }
+    });
+  });
 
   /* ---------------- 브랜드 미리보기 (LUMINA · GROVE · PALETTE) ---------------- */
   var BRANDS = {
@@ -197,12 +239,21 @@
     group.addEventListener('click', function (e) {
       var btn = e.target.closest('.chip');
       if (!btn) return;
+      var wasOn = btn.classList.contains('is-on');
       group.querySelectorAll('.chip').forEach(function (c) {
         c.classList.toggle('is-on', c === btn);
       });
       var key = group.getAttribute('data-group');
       choice[key] = btn.getAttribute('data-value');
       paintPreview();
+
+      /* 분위기 칩으로 콘셉트(테마)를 바꿀 때 기록 */
+      if (key === 'mood' && !wasOn) {
+        var themeConcept = currentConcept();
+        if (themeConcept) {
+          pushDataLayer({ event: 'preview_theme_click', theme_name: themeConcept.name });
+        }
+      }
     });
   });
 
@@ -233,6 +284,11 @@
     launch: '런칭 패키지',
     full: '풀 런칭'
   };
+  var PKG_PRICE = {
+    starter: 800000,
+    launch: 2500000,
+    full: 3500000
+  };
   var pkgCta = document.getElementById('packageCta');
   var pkgSelect = document.getElementById('pkg');
 
@@ -246,6 +302,7 @@
   document.querySelectorAll('.pkg-card').forEach(function (card) {
     card.addEventListener('click', function () {
       var key = card.getAttribute('data-pkg');
+      var wasOn = card.classList.contains('is-on');
 
       document.querySelectorAll('.pkg-card').forEach(function (c) {
         var on = c === card;
@@ -261,6 +318,15 @@
 
       if (pkgCta) pkgCta.textContent = PKG[key] + roParticle(PKG[key]) + ' 상담 신청';
       if (pkgSelect && PKG[key]) pkgSelect.value = PKG[key];
+
+      /* 다른 패키지를 새로 선택했을 때만 기록 */
+      if (!wasOn && PKG[key]) {
+        pushDataLayer({
+          event: 'package_select',
+          package_name: PKG[key],
+          package_price: PKG_PRICE[key] || 0
+        });
+      }
     });
   });
 
@@ -351,6 +417,26 @@
       }
     });
   }
+
+  /* ---------------- GA4: 스크롤 75% 도달 (페이지당 1회) ---------------- */
+  var scroll75Sent = false;
+
+  function checkScroll75() {
+    if (scroll75Sent) return;
+    var docEl = document.documentElement;
+    var body = document.body;
+    var scrollTop = window.pageYOffset || docEl.scrollTop || (body ? body.scrollTop : 0);
+    var viewport = window.innerHeight || docEl.clientHeight;
+    var height = Math.max(docEl.scrollHeight, body ? body.scrollHeight : 0);
+    if (height <= viewport) return;
+    if ((scrollTop + viewport) / height >= 0.75) {
+      scroll75Sent = true;
+      pushDataLayer({ event: 'scroll_75', page_path: window.location.pathname });
+    }
+  }
+  window.addEventListener('scroll', checkScroll75, { passive: true });
+  window.addEventListener('resize', checkScroll75, { passive: true });
+  checkScroll75();
 
   /* ---------------- 스크롤 등장 ---------------- */
   var revealTargets = document.querySelectorAll(
